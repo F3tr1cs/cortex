@@ -510,6 +510,8 @@
     background: var(--bg);
     border: 1px solid var(--border);
     padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .modal-chart-title {
@@ -523,6 +525,7 @@
   .modal-chart-canvas {
     height: 200px;
     position: relative;
+    width: 100%;
   }
 
   /* GENE MATRIX TABLE */
@@ -1183,6 +1186,8 @@ function buildModalChart(chartType, canvasId) {
   }
 
   const defaults = {
+    responsive: true,
+    maintainAspectRatio: false,
     plugins: { legend: { display: false } },
     scales: {
       x: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 10 } } },
@@ -1238,7 +1243,7 @@ function buildModalChart(chartType, canvasId) {
           { label: 'Кортизол', data: cortis, borderColor: '#b7791f', borderWidth: 2, pointRadius: 0, tension: 0.4, fill: false, borderDash: [4,3] }
         ]
       },
-      options: { plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } }, scales: defaults.scales }
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } }, scales: defaults.scales }
     });
   }
 
@@ -1275,7 +1280,7 @@ function buildModalChart(chartType, canvasId) {
           { label: 'На амфетамине', data: onAmphetamine, backgroundColor: 'rgba(93,173,226,0.4)', borderColor: '#5dade2', borderWidth: 1 },
         ]
       },
-      options: { plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } }, scales: { ...defaults.scales, y: { ...defaults.scales.y, min: 0, max: 100 } } }
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } }, scales: { ...defaults.scales, y: { ...defaults.scales.y, min: 0, max: 100 } } }
     });
   }
 
