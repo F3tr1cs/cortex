@@ -24,12 +24,13 @@
     --text3: #506b59;
     --red: #c0392b;
     --amber: #b7791f;
+    --blue: #2980b9;
+    --blue-light: #5dade2;
     --mono: 'DM Mono', monospace;
     --serif: 'Instrument Serif', serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -41,12 +42,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* SCROLLBAR */
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
 
-  /* NOISE OVERLAY */
   body::before {
     content: '';
     position: fixed;
@@ -57,7 +56,6 @@
     opacity: 0.4;
   }
 
-  /* NAV */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -125,7 +123,6 @@
 
   .nav-cta:hover { background: var(--green-bright) !important; color: var(--bg) !important; }
 
-  /* HERO */
   .hero {
     min-height: 100vh;
     display: flex;
@@ -215,7 +212,6 @@
     opacity: 0.4;
   }
 
-  /* SECTION SHARED */
   section {
     max-width: 1100px;
     margin: 0 auto;
@@ -252,7 +248,6 @@
     margin-left: 16px;
   }
 
-  /* CARDS GRID */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -284,6 +279,8 @@
 
   .card:hover::after { width: 100%; }
 
+  .card.pharma::after { background: var(--blue-light); }
+
   .card-cat {
     font-size: 9px;
     letter-spacing: 2.5px;
@@ -299,6 +296,8 @@
     margin-bottom: 6px;
     letter-spacing: 0.3px;
   }
+
+  .card-name.pharma-name { color: var(--blue-light); }
 
   .card-title {
     font-family: var(--serif);
@@ -332,6 +331,8 @@
     background: var(--green-bright);
   }
 
+  .strength-bar-fill.pharma-bar { background: var(--blue-light); }
+
   .strength-num {
     font-size: 10px;
     color: var(--text3);
@@ -351,6 +352,21 @@
   .ev-very-strong { border-color: var(--green-bright); color: var(--green-bright); }
   .ev-strong { border-color: #7c6514; color: #c9a227; }
   .ev-moderate { border-color: #5a3e1b; color: #9a6e3a; }
+  .ev-pharma { border-color: var(--blue); color: var(--blue-light); }
+
+  /* RISK BADGE */
+  .risk-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border: 1px solid;
+    margin-left: 6px;
+  }
+
+  .risk-low { border-color: #2d6a4f; color: #74c69d; }
+  .risk-medium { border-color: #7c6514; color: #c9a227; }
+  .risk-high { border-color: #7b1d1d; color: #e57373; }
 
   /* MODAL */
   .modal-overlay {
@@ -370,9 +386,9 @@
   .modal {
     background: var(--bg3);
     border: 1px solid var(--border2);
-    max-width: 680px;
+    max-width: 760px;
     width: 100%;
-    max-height: 80vh;
+    max-height: 85vh;
     overflow-y: auto;
     padding: 40px;
     position: relative;
@@ -407,6 +423,8 @@
     font-weight: 500;
     margin-bottom: 4px;
   }
+
+  .modal-name.pharma { color: var(--blue-light); }
 
   .modal-title {
     font-family: var(--serif);
@@ -445,6 +463,8 @@
     margin-bottom: 4px;
   }
 
+  .modal-stat-val.pharma { color: var(--blue-light); }
+
   .modal-stat-label {
     font-size: 10px;
     color: var(--text3);
@@ -456,6 +476,11 @@
     padding: 14px 16px;
     background: rgba(45,106,79,0.08);
     margin-bottom: 20px;
+  }
+
+  .modal-trading.pharma-block {
+    border-left-color: var(--blue);
+    background: rgba(41,128,185,0.06);
   }
 
   .modal-trading-label {
@@ -476,7 +501,60 @@
     font-size: 11px;
     color: var(--text3);
     font-style: italic;
+    margin-top: 16px;
   }
+
+  /* CHART IN MODAL */
+  .modal-chart-wrap {
+    margin: 24px 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .modal-chart-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 16px;
+  }
+
+  .modal-chart-canvas {
+    height: 200px;
+    position: relative;
+  }
+
+  /* GENE MATRIX TABLE */
+  .gene-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 11px;
+  }
+
+  .gene-matrix th {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    padding: 8px 12px;
+    color: var(--text3);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: left;
+  }
+
+  .gene-matrix td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    color: var(--text2);
+    background: var(--bg);
+  }
+
+  .gene-matrix tr:hover td { background: var(--bg3); }
+
+  .cell-pos { color: #74c69d; }
+  .cell-neg { color: #e57373; }
+  .cell-neu { color: #8aab96; }
 
   /* CHARTS SECTION */
   .charts-grid {
@@ -573,6 +651,13 @@
     background: rgba(64,145,108,0.08);
   }
 
+  .filter-btn[data-cat="pharma"]:hover,
+  .filter-btn[data-cat="pharma"].active {
+    border-color: var(--blue-light);
+    color: var(--blue-light);
+    background: rgba(41,128,185,0.08);
+  }
+
   /* TIMELINE */
   .timeline {
     position: relative;
@@ -626,6 +711,27 @@
     max-width: 600px;
   }
 
+  /* PHARMA WARNING BANNER */
+  .pharma-banner {
+    background: rgba(41,128,185,0.06);
+    border: 1px solid rgba(93,173,226,0.2);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .pharma-banner-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+  .pharma-banner-text {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+
+  .pharma-banner-text strong { color: var(--blue-light); }
+
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border);
@@ -655,16 +761,7 @@
     transition: all 0.2s;
   }
 
-  .footer-tg:hover {
-    border-color: var(--green-bright);
-    color: var(--green-light);
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .footer-tg:hover { border-color: var(--green-bright); color: var(--green-light); }
 
   /* SEARCH */
   .search-wrap {
@@ -696,7 +793,6 @@
     font-size: 13px;
   }
 
-  /* INTRO BANNER */
   .intro-banner {
     background: rgba(45,106,79,0.07);
     border: 1px solid rgba(64,145,108,0.2);
@@ -707,11 +803,7 @@
     align-items: flex-start;
   }
 
-  .intro-banner-icon {
-    font-size: 20px;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
+  .intro-banner-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
 
   .intro-banner-text {
     font-size: 13px;
@@ -721,7 +813,11 @@
 
   .intro-banner-text strong { color: var(--text); }
 
-  /* RESPONSIVE */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   @media (max-width: 768px) {
     nav { padding: 0 20px; }
     .nav-links { display: none; }
@@ -732,44 +828,44 @@
     .modal { padding: 24px; }
     .modal-stats { grid-template-columns: 1fr; }
     footer { padding: 30px 20px; flex-direction: column; gap: 20px; text-align: center; }
+    .gene-matrix { font-size: 10px; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">
     <div class="nav-logo-dot"></div>
     <span class="nav-logo-text">Кортекс</span>
   </a>
   <ul class="nav-links">
-    <li><a href="#archive">Архив</a></li>
+    <li><a href="#archive">База знаний</a></li>
+    <li><a href="#pharma">Препараты</a></li>
     <li><a href="#charts">Графики</a></li>
     <li><a href="#rules">Правила</a></li>
     <li><a href="https://t.me/cryptortex" target="_blank" class="nav-cta">→ Telegram</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
   <div class="hero-tag">Биология трейдера · t.me/cryptortex</div>
   <h1 class="hero-title">Мозг —<br>твой главный<br><em>инструмент.</em></h1>
   <p class="hero-desc">
-    Архив канала Кортекс. Гормоны, гены, нейробиология и циркадные ритмы —
-    всё что подпольно управляет твоими решениями на рынке. Только факты, источники, статистика.
+    Архив канала Кортекс. Гормоны, гены, нейробиология, циркадные ритмы и нейрофармакология —
+    всё что управляет твоими решениями на рынке. Только факты, источники, статистика.
   </p>
   <div class="hero-stats">
     <div>
-      <div class="hero-stat-num">20</div>
+      <div class="hero-stat-num">24</div>
       <div class="hero-stat-label">Корреляций</div>
     </div>
     <div>
-      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-num">5</div>
       <div class="hero-stat-label">Категории</div>
     </div>
     <div>
-      <div class="hero-stat-num">38+</div>
+      <div class="hero-stat-num">50+</div>
       <div class="hero-stat-label">Источников</div>
     </div>
     <div>
@@ -810,15 +906,88 @@
     <button class="filter-btn" data-cat="hormones">Гормоны</button>
     <button class="filter-btn" data-cat="neuro">Нейро</button>
     <button class="filter-btn" data-cat="circadian">Ритмы</button>
+    <button class="filter-btn" data-cat="pharma">Препараты</button>
   </div>
 
   <div class="cards-grid" id="cardsGrid"></div>
 </section>
 
+<!-- PHARMA DEEP SECTION -->
+<section id="pharma">
+  <div class="section-header">
+    <span class="section-label">02</span>
+    <h2 class="section-title">Нейрофармакология</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="pharma-banner">
+    <div class="pharma-banner-icon">⚗</div>
+    <div class="pharma-banner-text">
+      <strong>Академический разбор.</strong> Все препараты рецептурные. Информация приведена исключительно в научно-исследовательских целях.
+      Генетический профиль COMT Val158Met критически определяет ответ на все дофаминергические стимуляторы — эффект одного и того же препарата может быть диаметрально противоположным у разных людей.
+    </div>
+  </div>
+
+  <!-- GENE MATRIX TABLE -->
+  <div style="margin-bottom: 48px;">
+    <div style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text3); margin-bottom:16px;">Генетическая матрица ответа на препараты</div>
+    <div style="overflow-x:auto;">
+      <table class="gene-matrix">
+        <thead>
+          <tr>
+            <th>Генотип</th>
+            <th>Баз. дофамин PFC</th>
+            <th>Метилфенидат</th>
+            <th>Амфетамин</th>
+            <th>Модафинил</th>
+            <th>Микродозинг псилоцибина</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>COMT Val/Val</strong> (воин)</td>
+            <td>Низкий</td>
+            <td class="cell-pos">↑ Умеренно</td>
+            <td class="cell-pos">↑↑ Значительно</td>
+            <td class="cell-pos">↑ Нейтрально+</td>
+            <td class="cell-pos">↑ Потенциально</td>
+          </tr>
+          <tr>
+            <td><strong>COMT Met/Met</strong> (мудрец)</td>
+            <td>Высокий</td>
+            <td class="cell-neg">↓ Вероятное ухудшение</td>
+            <td class="cell-neg">↓↓ Высокий риск деградации</td>
+            <td class="cell-neu">→ Нейтрально</td>
+            <td class="cell-neu">→ Нейтрально</td>
+          </tr>
+          <tr>
+            <td><strong>DRD4 7R</strong> (новатор)</td>
+            <td>Сниженная D4-чувствит.</td>
+            <td class="cell-neu">→ Слабый эффект</td>
+            <td class="cell-neg">↓ Усиление импульсивности</td>
+            <td class="cell-pos">↑ Предпочтителен</td>
+            <td class="cell-neg">↓ Риск дисрегуляции</td>
+          </tr>
+          <tr>
+            <td><strong>5-HTTLPR s/s</strong></td>
+            <td>Гиперреакт. амигдала</td>
+            <td class="cell-neu">→ Не влияет на серотонин</td>
+            <td class="cell-neg">↓ Потенц. тревога</td>
+            <td class="cell-pos">↑ Оптимален</td>
+            <td class="cell-neg">↓ Риск тревожности</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="pharmaDeepGrid"></div>
+</section>
+
 <!-- CHARTS SECTION -->
 <section id="charts">
   <div class="section-header">
-    <span class="section-label">02</span>
+    <span class="section-label">03</span>
     <h2 class="section-title">Графики корреляций</h2>
     <div class="section-line"></div>
   </div>
@@ -840,8 +1009,8 @@
       <div class="chart-canvas-wrap"><canvas id="chart3"></canvas></div>
     </div>
     <div class="chart-box">
-      <div class="chart-title">Распределение корреляций по силе</div>
-      <div class="chart-subtitle">20 задокументированных связей биология→трейдинг</div>
+      <div class="chart-title">Профиль препаратов: риск vs когнитивный апсайд</div>
+      <div class="chart-subtitle">Сравнение 4 препаратов по осям эффективность / риск зависимости</div>
       <div class="chart-canvas-wrap"><canvas id="chart4"></canvas></div>
     </div>
   </div>
@@ -850,7 +1019,7 @@
 <!-- RULES SECTION -->
 <section id="rules">
   <div class="section-header">
-    <span class="section-label">03</span>
+    <span class="section-label">04</span>
     <h2 class="section-title">Правила трейдера</h2>
     <div class="section-line"></div>
   </div>
@@ -860,18 +1029,17 @@
 <!-- TIMELINE -->
 <section id="timeline">
   <div class="section-header">
-    <span class="section-label">04</span>
+    <span class="section-label">05</span>
     <h2 class="section-title">Ключевые исследования</h2>
     <div class="section-line"></div>
   </div>
   <div class="timeline" id="timelineEl"></div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-left">
     Кортекс — Биология Трейдера<br>
-    <span style="color:var(--text3); font-size:10px;">Все материалы основаны на научных публикациях. Не является финансовым советом.</span>
+    <span style="color:var(--text3); font-size:10px;">Все материалы основаны на научных публикациях. Не является финансовым или медицинским советом.</span>
   </div>
   <a href="https://t.me/cryptortex" target="_blank" class="footer-tg">
     <span>✈</span> t.me/cryptortex
@@ -887,7 +1055,7 @@
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────
+// ── DATA ─────────────────────────────────────────────────────
 const DATA = [
   {id:"COMT",cat:"genes",catLabel:"Гены",name:"COMT Val158Met",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:85,title:"Ген воина vs ген мудреца",summary:"Скорость расщепления дофамина в PFC определяет поведение под стрессом",detail:"<b>Val/Val («воин»):</b> быстро расщепляет дофамин → лучше работает под давлением, хуже при спокойном анализе.<br><br><b>Met/Met («мудрец»):</b> медленное расщепление → отличный анализ в покое, рассыпается в хаосе.<br><br>Val/Val лучше скальпируют. Met/Met — системные трейдеры и алгоритмисты.",trading:"Val/Val → скальпинг и высокая волатильность. Met/Met → системный трейдинг, строгие правила без импровизации.",stats:[{v:"25%",l:"Val/Val в популяции"},{v:"25%",l:"Met/Met в популяции"},{v:"50%",l:"Гетерозиготы"}],source:"Egan et al., 2001; Savitz et al., 2006"},
   {id:"SLC6A4",cat:"genes",catLabel:"Гены",name:"5-HTTLPR (SLC6A4)",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:78,title:"Ген неприятия потерь",summary:"Короткий аллель — боль от убытков в 2.4× сильнее, амигдала гиперреактивна",detail:"<b>s/s носители:</b> меньше серотониновых транспортёров → выше тревожность, амигдала реагирует в 2× сильнее на потери.<br><br><b>l/l носители:</b> эмоционально стабильнее при просадках.<br><br>s/s трейдеры физически не могут держать убыточную позицию — тело требует «прекратить боль».",trading:"s/s носители: только автоматические стоп-лоссы. Ручное управление убытками — гарантированная катастрофа.",stats:[{v:"~20%",l:"s/s в популяции"},{v:"2.4×",l:"Усиление боли от потерь"},{v:"+67%",l:"Вероятность раннего выхода"}],source:"Kuhnen & Chiao, 2009; Nature Neuroscience"},
@@ -896,22 +1064,36 @@ const DATA = [
   {id:"BDNF",cat:"genes",catLabel:"Гены",name:"BDNF Val66Met",evidence:"СРЕДНЯЯ",evClass:"ev-moderate",strength:60,title:"Скорость обучения на ошибках",summary:"Met аллель снижает запоминание паттернов ошибок и скорость адаптации к новым условиям",detail:"<b>Met носители:</b> снижена секреция BDNF → хуже запоминаются паттерны ошибок, медленнее адаптация к смене рыночного режима.<br><br><b>Val/Val:</b> лучше учатся на убытках и быстрее перестраиваются при смене тренда.",trading:"Met носители: детальный журнал сделок критически важен — мозг сам не запомнит паттерн ошибки.",stats:[{v:"~30%",l:"Met носители"},{v:"-35%",l:"Скорость адаптации"},{v:"2.1×",l:"Повтор ошибок"}],source:"Egan et al., 2003; Chen et al., 2006"},
   {id:"DRD2",cat:"genes",catLabel:"Гены",name:"ANKK1/DRD2 TaqIA (A1)",evidence:"СРЕДНЯЯ",evClass:"ev-moderate",strength:70,title:"Плотность дофаминовых рецепторов D2",summary:"A1 аллель: на 30% меньше D2-рецепторов → ниже базовое удовольствие → больше тяга к риску",detail:"<b>A1 аллель:</b> ~30% меньше рецепторов D2 в стриатуме. Базовый уровень удовольствия ниже → нужно больше стимуляции.<br><br>Связан с алкоголизмом, азартными играми и активным трейдингом. Носители A1 чаще выбирают высоковолатильные активы.",trading:"A1 носители особенно уязвимы к крипторынку — максимальная дофаминовая стимуляция от непредсказуемости.",stats:[{v:"~25%",l:"A1 в европейской популяции"},{v:"+52%",l:"Предпочтение волатильных активов"},{v:"r=0.41",l:"Корреляция с gambling"}],source:"Blum et al., 1990; Zald et al., 2008"},
   {id:"TC",cat:"hormones",catLabel:"Гормоны",name:"Тест/Кортизол соотношение",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:92,title:"Главный биомаркер трейдера",summary:"Утреннее T/C соотношение коррелирует с дневным P&L — r=0.28 (Coates & Herbert, 2008)",detail:"<b>Высокий T/C:</b> анаболическое состояние → уверенность, готовность к риску, долгосрочное мышление.<br><br><b>Низкий T/C:</b> катаболическое состояние → паника, краткосрочность, избыточная осторожность.<br><br>Coates & Herbert (2008): утреннее T/C предсказывало дневной P&L трейдеров с корреляцией r=0.28.",trading:"Стресс, плохой сон, болезнь = низкий T/C = день без торговли или минимальный размер позиций.",stats:[{v:"r=0.28",l:"Корреляция с дневным P&L"},{v:"17 чел.",l:"Выборка трейдеров"},{v:"8 дней",l:"Период наблюдения"}],source:"Coates & Herbert, 2008; PNAS"},
-  {id:"CORT",cat:"hormones",catLabel:"Гормоны",name:"Кортизол & Волатильность",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:88,title:"Хронический стресс искажает восприятие риска",summary:"2 недели высокой волатильности повышают кортизол трейдеров на 68% — Coates, 2012",detail:"В периоды высокой волатильности кортизол у трейдеров вырос на 68% за 8 дней.<br><br>Хронически высокий кортизол → трейдеры начинают видеть риск везде → избегают нормальных сделок или полностью перестают торговать.<br><br>Это объясняет «выгорание» после кризисов.",trading:"После кризисных периодов нужны 1-2 недели детокса для нормализации кортизола перед возвратом к торговле.",stats:[{v:"+68%",l:"Рост кортизола за 8 дней"},{v:"2.3×",l:"Переоценка риска"},{v:"-41%",l:"Снижение торговой активности"}],source:"Coates, 2012; 'The Hour Between Dog and Wolf'"},
-  {id:"TSTREAK",cat:"hormones",catLabel:"Гормоны",name:"Тестостерон & Серия побед",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:82,title:"Winner Effect — биологическая ловушка",summary:"Каждая прибыльная сделка поднимает тест → следующая позиция крупнее → неизбежный взрыв",detail:"У животных и людей после победы тестостерон растёт, повышая шансы следующей победы — «winner effect».<br><br>В трейдинге: серия прибыльных сделок → рост тестостерона → overconfidence → слишком большая позиция → крупный убыток.<br><br>Трейдеры «взрываются» именно после лучших периодов.",trading:"После 5 прибыльных сделок подряд — принудительно снизить размер позиции на 30%.",stats:[{v:"+10-20%",l:"Рост тест. на каждую победу"},{v:"+30%",l:"Рост размера позиции"},{v:"7+",l:"Число побед до пика риска"}],source:"Mazur & Booth, 1998; Coates 2008"},
-  {id:"NEARMISS",cat:"hormones",catLabel:"Гормоны",name:"Дофамин & Near-Miss",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:90,title:"Почти выигрыш активирует дофамин сильнее победы",summary:"Цена у стоп-лосса и отскок = +73% дофамина vs реальная прибыль — Clark et al., 2009",detail:"Near-miss (почти промах) активирует дофаминергическую систему сильнее, чем реальная победа.<br><br>В крипте: цена падает к стопу, разворачивается — мозг интерпретирует «я был прав!», выброс дофамина +73%.<br><br>Один из главных механизмов создания зависимости от торговли.",trading:"После near-miss — обязательная пауза 15 минут. Это самый опасный момент для импульсивной сделки.",stats:[{v:"+73%",l:"Активация дофамина vs победа"},{v:"+89%",l:"Желание следующей сделки"},{v:"p<0.001",l:"Статистическая значимость"}],source:"Clark et al., 2009; Journal of Neuroscience"},
-  {id:"OXY",cat:"hormones",catLabel:"Гормоны",name:"Окситоцин & Стадный эффект",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:77,title:"Гормон доверия создаёт пузыри",summary:"Окситоцин увеличивает рискованные инвестиции в «своей» группе на 57% — Kosfeld et al., 2005",detail:"Окситоцин снижает страх перед социально одобренным риском.<br><br>В крипто-сообществе создаётся племенной эффект — носители буквально не могут продавать монету «своего» племени.<br><br>Интраназальный окситоцин в экспериментах повышал рискованные инвестиции на 57%.",trading:"Если ты в сообществе монеты — ты под окситоциновым влиянием. Решение о продаже принимай изолированно от группы.",stats:[{v:"+57%",l:"Рост рискованных инвестиций"},{v:"3×",l:"Доверие к in-group vs out-group"},{v:"100%",l:"Blindspot эффект на красные флаги"}],source:"Kosfeld et al., 2005; Nature"},
-  {id:"GLUC",cat:"hormones",catLabel:"Гормоны",name:"Глюкоза & Сила воли",evidence:"СРЕДНЯЯ",evClass:"ev-moderate",strength:68,title:"Ego depletion: самоконтроль работает на глюкозе",summary:"Низкий сахар или усталость = -23% самоконтроля = импульсивные сделки",detail:"Ego depletion (Baumeister): самоконтроль потребляет глюкозу как ресурс.<br><br>Знаменитое исследование: судьи выносили более суровые приговоры перед едой (Danziger et al., 2011).<br><br>Трейдер после длинного дня или без еды имеет сниженный самоконтроль → не может закрыть убыточную позицию.",trading:"Не торговать голодным. После 4 часов торговли — обязательная еда и пауза. Вечерние сессии после длинного дня — опасно.",stats:[{v:"-23%",l:"Снижение самоконтроля"},{v:"+31%",l:"Импульсивные решения"},{v:"4+ ч.",l:"Порог истощения"}],source:"Baumeister et al., 2007; Gailliot & Baumeister, 2007"},
-  {id:"SLEEP",cat:"hormones",catLabel:"Гормоны",name:"Мелатонин & Качество сна",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:95,title:"Недосып = нейрологическое опьянение",summary:"17 часов без сна = BAC 0.05% по когнитивным тестам — Harrison & Horne, 2000",detail:"Нарушение мелатонина от ночной торговли или синего света → когнитивные нарушения уровня лёгкого опьянения.<br><br>Специфически: снижается активность PFC (рациональность) при нормальной активности амигдалы (эмоции).<br><br>Недосыпающие трейдеры теряют в среднем -15% доходности.",trading:"Ночная торговля криптой — биологически худшее время. Только автоматизация или заранее выставленные ордера.",stats:[{v:"0.05%",l:"BAC-эквивалент при 17ч без сна"},{v:"-24%",l:"Снижение оценки риска"},{v:"-15%",l:"Потеря доходности"}],source:"Harrison & Horne, 2000; Walker, 2017"},
-  {id:"LOSSAV",cat:"neuro",catLabel:"Нейробиология",name:"Амигдала & Неприятие потерь",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:97,title:"Потери болят в 2.25× сильнее равной прибыли",summary:"λ=2.25 — фундаментальная асимметрия мозга. Kahneman & Tversky, 1979.",detail:"Потеря $100 активирует амигдалу сильнее, чем прибыль $100 активирует систему вознаграждения.<br><br>Эволюционно: потеря ресурсов = угроза выживанию.<br><br>В трейдинге: трейдер держит убыточные позиции (избегает боли фиксации) и слишком рано закрывает прибыльные. Прямо противоположно правилу «режь убытки».",trading:"Disposition effect — главный враг трейдера. Автоматические стоп-лоссы убирают амигдалу из уравнения.",stats:[{v:"λ=2.25",l:"Коэффициент неприятия потерь"},{v:"+40%",l:"Активность амигдалы на потери"},{v:"+89%",l:"Удержание убыточных vs прибыльных"}],source:"Kahneman & Tversky, 1979; Shiv et al., 2005"},
-  {id:"INSULA",cat:"neuro",catLabel:"Нейробиология",name:"Инсула & Отвращение к риску",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:83,title:"Физическое отвращение к риску",summary:"Пациенты с повреждённой инсулой зарабатывают на 13% больше нормальных людей — Shiv et al., 2005",detail:"Инсула обрабатывает физическое отвращение. При рискованных решениях активируется как при запахе тухлого.<br><br>Shiv et al. (2005): пациенты с повреждённой инсулой принимали более рациональные решения и зарабатывали на 13% больше.<br><br>Ощущение «тошноты» перед сделкой — это инсула, часто ложный сигнал.",trading:"Телесное отвращение к сделке ≠ правильный сигнал. Нужен анализ, а не следование телесному ощущению.",stats:[{v:"+67%",l:"Активация инсулы при риске"},{v:"+13%",l:"P&L с повреждённой инсулой"},{v:"r=-0.44",l:"Корреляция с risk-off"}],source:"Shiv et al., 2005; Psychological Science"},
-  {id:"PFC",cat:"neuro",catLabel:"Нейробиология",name:"PFC & Горячие решения",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:91,title:"Под стрессом рациональный мозг отключается",summary:"Высокое возбуждение снижает PFC на 31% — лимбическая система перехватывает управление",detail:"Prefrontal cortex (PFC) — рациональный мозг, долгосрочное планирование, подавление импульсов.<br><br>При стрессе кровоток перераспределяется к амигдале. Эмоциональный мозг принимает решение в 3× быстрее рационального.<br><br>В крипте: резкое движение цены → возбуждение → PFC offline → решение принимает лимбическая система.",trading:"При резком движении рынка — 5 минут ничего не делать. PFC нужно время вернуться в игру.",stats:[{v:"-31%",l:"Снижение активности PFC"},{v:"3×",l:"Скорость эмоц. vs рац. решения"},{v:"+47%",l:"Ошибки при высоком стрессе"}],source:"Arnsten, 1998; Knoch & Fehr, 2007"},
-  {id:"NA",cat:"neuro",catLabel:"Нейробиология",name:"Nucleus Accumbens & Предвкушение",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:88,title:"Мозг вознаграждается за ожидание, не за результат",summary:"Дофамин максимален до сделки, а не после — вот почему невозможно остановиться",detail:"Nucleus accumbens максимально активен при ОЖИДАНИИ награды, не при её получении.<br><br>В момент входа в позицию дофаминовый хит уже получен. После закрытия — дофамин падает на 60%.<br><br>Это объясняет почему трейдеры не могут остановиться: каждый вход = дофамин, независимо от результата.",trading:"«Мне нужно войти» — это дофамин ожидания, не аналитический сигнал. Осознание этого = первый шаг к дисциплине.",stats:[{v:"пик до",l:"Дофамин — до выплаты"},{v:"-60%",l:"Падение после получения"},{v:"r=0.61",l:"NA-реактивность vs gambling"}],source:"Knutson et al., 2001; Neuron"},
-  {id:"VMPC",cat:"neuro",catLabel:"Нейробиология",name:"vmPFC & Соматические маркеры",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:85,title:"Интуиция опытного трейдера — реальный феномен",summary:"vmPFC хранит телесные воспоминания об ошибках — основа настоящей торговой интуиции",detail:"Теория соматических маркеров Дамасио: ventromedial PFC хранит «телесные» воспоминания об эмоциях прошлых решений.<br><br>Пациенты с повреждённым vmPFC не могут принимать хорошие решения даже зная правила.<br><br>Опытный трейдер буквально чувствует телом паттерн — это нейробиология, не мистика. Но работает только при 1000+ сделок.",trading:"Интуиция работает только у опытных трейдеров. У новичков «интуиция» = дофамин и страх.",stats:[{v:"5-10 сек",l:"Опережение сознательного"},{v:"3×",l:"Точность у опытных vs новичков"},{v:"∅",l:"vmPFC пациенты не обучаются"}],source:"Damasio, 1994; Bechara et al., 1997"},
-  {id:"CAR",cat:"circadian",catLabel:"Циркадные ритмы",name:"Cortisol Awakening Response",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:94,title:"Кортизол +50-100% в первые 30 минут после пробуждения",summary:"Первый час после пробуждения — худшее время для принятия торговых решений",detail:"CAR — нормальная физиологическая реакция: мозг готовится к дню.<br><br>Пик кортизола в 8-9 утра создаёт высокую бдительность, но и повышенную реактивность на угрозы — больше ошибок типа «паника».<br><br>Лучшее время для анализа — 2-3 часа после пробуждения, когда CAR спадает.",trading:"Планировать сделки вечером, исполнять через 2+ часа после подъёма. Первый час — только кофе и обзор.",stats:[{v:"+50-100%",l:"Рост кортизола при пробуждении"},{v:"2-3 ч",l:"Оптимум для аналитики"},{v:"1-й час",l:"Худший для крупных сделок"}],source:"Pruessner et al., 1997; Psychoneuroendocrinology"},
-  {id:"TDAY",cat:"circadian",catLabel:"Циркадные ритмы",name:"Суточный ритм тестостерона",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:96,title:"Риск-аппетит меняется на 30-40% в течение дня",summary:"Утром максимум тест. → больше риска. Вечером минимум → консерватизм.",detail:"Тестостерон максимален в 6-10 утра, минимален в 18-22 часа. Разница 30-40%.<br><br>Утром трейдер биологически склонен к большему риску.<br><br>Лучшее окно для принятия стратегических решений: 10:00-14:00 — баланс между тестостероном и спавшим CAR кортизолом.",trading:"10:00-14:00 — лучшее окно для анализа и входов. Утро — только выполнение заранее намеченного плана.",stats:[{v:"6-10 утра",l:"Пик тестостерона"},{v:"-30-40%",l:"Снижение к вечеру"},{v:"10-14ч",l:"Оптимум для решений"}],source:"Diver et al., 2003; Coates 2012"},
-  {id:"SEROTON",cat:"circadian",catLabel:"Циркадные ритмы",name:"Серотонин & Сезонность",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:87,title:"Зимой глобальный risk-off из-за серотонина",summary:"5-10% популяции с SAD + 30% субклинического снижения = сезонный эффект рынков",detail:"Серотонин синтезируется при воздействии яркого света. Зимой его меньше.<br><br>У 5-10% — клинический SAD, у ~30% популяции — субклиническое снижение настроения и риск-аппетита.<br><br>Один из немногих задокументированных популяционных гормональных эффектов на рынки: сентябрьский и январский эффекты.",trading:"Сезонные паттерны рынков имеют биологическое объяснение. Январский рост — не магия, а нейрохимия.",stats:[{v:"5-10%",l:"SAD в популяции зимой"},{v:"~30%",l:"Субклиническое снижение"},{v:"-1.1%",l:"Сентябрьский эффект S&P"}],source:"Kamstra et al., 2003; Journal of Finance"},
-  {id:"BRAC",cat:"circadian",catLabel:"Циркадные ритмы",name:"Ультрадианный ритм BRAC",evidence:"СРЕДНЯЯ",evClass:"ev-moderate",strength:76,title:"Мозг работает циклами по 90 минут",summary:"В конце каждого 90-минутного цикла концентрация падает — пик импульсивных сделок от скуки",detail:"Basic Rest-Activity Cycle (BRAC) Kleitman: мозг проходит 90-минутные циклы активности в течение дня.<br><br>В конце цикла (~80-100 мин): снижение концентрации, рост зевоты, желание отвлечься.<br><br>Именно в эти «низкие» точки трейдеры совершают импульсивные сделки — не от сигнала, а от скуки.",trading:"Торговля блоками 80-90 минут. После каждого блока — 15-минутный отдых. Не смотреть графики в паузе.",stats:[{v:"90 мин",l:"Длина BRAC цикла"},{v:"-28%",l:"Снижение концентрации"},{v:"80-100м",l:"Пик импульсивных сделок"}],source:"Kleitman, 1963; Peretz Lavie, 1985"},
+  {id:"CORT",cat:"hormones",catLabel:"Гормоны",name:"Кортизол & Волатильность",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:88,title:"Хронический стресс искажает восприятие риска",summary:"2 недели высокой волатильности повышают кортизол трейдеров на 68% — Coates, 2012",detail:"В периоды высокой волатильности кортизол у трейдеров вырос на 68% за 8 дней.<br><br>Хронически высокий кортизол → трейдеры начинают видеть риск везде → избегают нормальных сделок или полностью перестают торговать.",trading:"После кризисных периодов нужны 1-2 недели детокса для нормализации кортизола перед возвратом к торговле.",stats:[{v:"+68%",l:"Рост кортизола за 8 дней"},{v:"2.3×",l:"Переоценка риска"},{v:"-41%",l:"Снижение торговой активности"}],source:"Coates, 2012; 'The Hour Between Dog and Wolf'"},
+  {id:"TSTREAK",cat:"hormones",catLabel:"Гормоны",name:"Тестостерон & Серия побед",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:82,title:"Winner Effect — биологическая ловушка",summary:"Каждая прибыльная сделка поднимает тест → следующая позиция крупнее → неизбежный взрыв",detail:"У животных и людей после победы тестостерон растёт, повышая шансы следующей победы — «winner effect».<br><br>В трейдинге: серия прибыльных сделок → рост тестостерона → overconfidence → слишком большая позиция → крупный убыток.",trading:"После 5 прибыльных сделок подряд — принудительно снизить размер позиции на 30%.",stats:[{v:"+10-20%",l:"Рост тест. на каждую победу"},{v:"+30%",l:"Рост размера позиции"},{v:"7+",l:"Число побед до пика риска"}],source:"Mazur & Booth, 1998; Coates 2008"},
+  {id:"NEARMISS",cat:"hormones",catLabel:"Гормоны",name:"Дофамин & Near-Miss",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:90,title:"Почти выигрыш активирует дофамин сильнее победы",summary:"Цена у стоп-лосса и отскок = +73% дофамина vs реальная прибыль — Clark et al., 2009",detail:"Near-miss активирует дофаминергическую систему сильнее, чем реальная победа.<br><br>В крипте: цена падает к стопу, разворачивается — мозг интерпретирует «я был прав!», выброс дофамина +73%.",trading:"После near-miss — обязательная пауза 15 минут. Это самый опасный момент для импульсивной сделки.",stats:[{v:"+73%",l:"Активация дофамина vs победа"},{v:"+89%",l:"Желание следующей сделки"},{v:"p<0.001",l:"Статистическая значимость"}],source:"Clark et al., 2009; Journal of Neuroscience"},
+  {id:"OXY",cat:"hormones",catLabel:"Гормоны",name:"Окситоцин & Стадный эффект",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:77,title:"Гормон доверия создаёт пузыри",summary:"Окситоцин увеличивает рискованные инвестиции в «своей» группе на 57% — Kosfeld et al., 2005",detail:"Окситоцин снижает страх перед социально одобренным риском.<br><br>В крипто-сообществе создаётся племенной эффект — носители буквально не могут продавать монету «своего» племени.",trading:"Если ты в сообществе монеты — ты под окситоциновым влиянием. Решение о продаже принимай изолированно от группы.",stats:[{v:"+57%",l:"Рост рискованных инвестиций"},{v:"3×",l:"Доверие к in-group vs out-group"},{v:"100%",l:"Blindspot эффект"}],source:"Kosfeld et al., 2005; Nature"},
+  {id:"GLUC",cat:"hormones",catLabel:"Гормоны",name:"Глюкоза & Сила воли",evidence:"СРЕДНЯЯ",evClass:"ev-moderate",strength:68,title:"Ego depletion: самоконтроль работает на глюкозе",summary:"Низкий сахар или усталость = -23% самоконтроля = импульсивные сделки",detail:"Ego depletion (Baumeister): самоконтроль потребляет глюкозу как ресурс.<br><br>Трейдер после длинного дня или без еды имеет сниженный самоконтроль → не может закрыть убыточную позицию.",trading:"Не торговать голодным. После 4 часов торговли — обязательная еда и пауза.",stats:[{v:"-23%",l:"Снижение самоконтроля"},{v:"+31%",l:"Импульсивные решения"},{v:"4+ ч.",l:"Порог истощения"}],source:"Baumeister et al., 2007; Gailliot & Baumeister, 2007"},
+  {id:"SLEEP",cat:"hormones",catLabel:"Гормоны",name:"Мелатонин & Качество сна",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:95,title:"Недосып = нейрологическое опьянение",summary:"17 часов без сна = BAC 0.05% по когнитивным тестам — Harrison & Horne, 2000",detail:"Нарушение мелатонина от ночной торговли → когнитивные нарушения уровня лёгкого опьянения.<br><br>Снижается активность PFC (рациональность) при нормальной активности амигдалы (эмоции).",trading:"Ночная торговля криптой — биологически худшее время. Только автоматизация или заранее выставленные ордера.",stats:[{v:"0.05%",l:"BAC-эквивалент при 17ч без сна"},{v:"-24%",l:"Снижение оценки риска"},{v:"-15%",l:"Потеря доходности"}],source:"Harrison & Horne, 2000; Walker, 2017"},
+  {id:"LOSSAV",cat:"neuro",catLabel:"Нейробиология",name:"Амигдала & Неприятие потерь",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:97,title:"Потери болят в 2.25× сильнее равной прибыли",summary:"λ=2.25 — фундаментальная асимметрия мозга. Kahneman & Tversky, 1979.",detail:"Потеря $100 активирует амигдалу сильнее, чем прибыль $100 активирует систему вознаграждения.<br><br>В трейдинге: трейдер держит убыточные позиции и слишком рано закрывает прибыльные.",trading:"Disposition effect — главный враг трейдера. Автоматические стоп-лоссы убирают амигдалу из уравнения.",stats:[{v:"λ=2.25",l:"Коэффициент неприятия потерь"},{v:"+40%",l:"Активность амигдалы на потери"},{v:"+89%",l:"Удержание убыточных vs прибыльных"}],source:"Kahneman & Tversky, 1979; Shiv et al., 2005",
+    hasChart:true, chartType:"lossAversion"},
+  {id:"INSULA",cat:"neuro",catLabel:"Нейробиология",name:"Инсула & Отвращение к риску",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:83,title:"Физическое отвращение к риску",summary:"Пациенты с повреждённой инсулой зарабатывают на 13% больше нормальных людей — Shiv et al., 2005",detail:"Инсула обрабатывает физическое отвращение. При рискованных решениях активируется как при запахе тухлого.<br><br>Shiv et al. (2005): пациенты с повреждённой инсулой принимали более рациональные решения.",trading:"Телесное отвращение к сделке ≠ правильный сигнал. Нужен анализ, а не следование телесному ощущению.",stats:[{v:"+67%",l:"Активация инсулы при риске"},{v:"+13%",l:"P&L с повреждённой инсулой"},{v:"r=-0.44",l:"Корреляция с risk-off"}],source:"Shiv et al., 2005; Psychological Science"},
+  {id:"PFC",cat:"neuro",catLabel:"Нейробиология",name:"PFC & Горячие решения",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:91,title:"Под стрессом рациональный мозг отключается",summary:"Высокое возбуждение снижает PFC на 31% — лимбическая система перехватывает управление",detail:"При стрессе кровоток перераспределяется к амигдале. Эмоциональный мозг принимает решение в 3× быстрее рационального.<br><br>В крипте: резкое движение цены → возбуждение → PFC offline.",trading:"При резком движении рынка — 5 минут ничего не делать. PFC нужно время вернуться в игру.",stats:[{v:"-31%",l:"Снижение активности PFC"},{v:"3×",l:"Скорость эмоц. vs рац. решения"},{v:"+47%",l:"Ошибки при высоком стрессе"}],source:"Arnsten, 1998; Knoch & Fehr, 2007"},
+  {id:"NA",cat:"neuro",catLabel:"Нейробиология",name:"Nucleus Accumbens & Предвкушение",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:88,title:"Мозг вознаграждается за ожидание, не за результат",summary:"Дофамин максимален до сделки, а не после — вот почему невозможно остановиться",detail:"Nucleus accumbens максимально активен при ОЖИДАНИИ награды, не при её получении.<br><br>В момент входа в позицию дофаминовый хит уже получен. После закрытия — дофамин падает на 60%.",trading:"«Мне нужно войти» — это дофамин ожидания, не аналитический сигнал.",stats:[{v:"пик до",l:"Дофамин — до выплаты"},{v:"-60%",l:"Падение после получения"},{v:"r=0.61",l:"NA-реактивность vs gambling"}],source:"Knutson et al., 2001; Neuron",
+    hasChart:true, chartType:"dopamine"},
+  {id:"VMPC",cat:"neuro",catLabel:"Нейробиология",name:"vmPFC & Соматические маркеры",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:85,title:"Интуиция опытного трейдера — реальный феномен",summary:"vmPFC хранит телесные воспоминания об ошибках — основа настоящей торговой интуиции",detail:"Теория соматических маркеров Дамасио: vmPFC хранит «телесные» воспоминания об эмоциях прошлых решений.<br><br>Интуиция работает только при 1000+ сделок.",trading:"Интуиция работает только у опытных трейдеров. У новичков «интуиция» = дофамин и страх.",stats:[{v:"5-10 сек",l:"Опережение сознательного"},{v:"3×",l:"Точность у опытных vs новичков"},{v:"∅",l:"vmPFC пациенты не обучаются"}],source:"Damasio, 1994; Bechara et al., 1997"},
+  {id:"CAR",cat:"circadian",catLabel:"Циркадные ритмы",name:"Cortisol Awakening Response",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:94,title:"Кортизол +50-100% в первые 30 минут после пробуждения",summary:"Первый час после пробуждения — худшее время для принятия торговых решений",detail:"CAR — нормальная физиологическая реакция: мозг готовится к дню.<br><br>Пик кортизола в 8-9 утра создаёт высокую бдительность, но и повышенную реактивность.",trading:"Планировать сделки вечером, исполнять через 2+ часа после подъёма. Первый час — только кофе и обзор.",stats:[{v:"+50-100%",l:"Рост кортизола при пробуждении"},{v:"2-3 ч",l:"Оптимум для аналитики"},{v:"1-й час",l:"Худший для крупных сделок"}],source:"Pruessner et al., 1997; Psychoneuroendocrinology"},
+  {id:"TDAY",cat:"circadian",catLabel:"Циркадные ритмы",name:"Суточный ритм тестостерона",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-very-strong",strength:96,title:"Риск-аппетит меняется на 30-40% в течение дня",summary:"Утром максимум тест. → больше риска. Вечером минимум → консерватизм.",detail:"Тестостерон максимален в 6-10 утра, минимален в 18-22 часа. Разница 30-40%.<br><br>Лучшее окно для принятия стратегических решений: 10:00-14:00.",trading:"10:00-14:00 — лучшее окно для анализа и входов. Утро — только выполнение заранее намеченного плана.",stats:[{v:"6-10 утра",l:"Пик тестостерона"},{v:"-30-40%",l:"Снижение к вечеру"},{v:"10-14ч",l:"Оптимум для решений"}],source:"Diver et al., 2003; Coates 2012",
+    hasChart:true, chartType:"testosterone"},
+  {id:"SEROTON",cat:"circadian",catLabel:"Циркадные ритмы",name:"Серотонин & Сезонность",evidence:"ВЫСОКАЯ",evClass:"ev-strong",strength:87,title:"Зимой глобальный risk-off из-за серотонина",summary:"5-10% популяции с SAD + 30% субклинического снижения = сезонный эффект рынков",detail:"Серотонин синтезируется при воздействии яркого света. Зимой его меньше.<br><br>Один из немногих задокументированных популяционных гормональных эффектов на рынки.",trading:"Сезонные паттерны рынков имеют биологическое объяснение. Январский рост — не магия, а нейрохимия.",stats:[{v:"5-10%",l:"SAD в популяции зимой"},{v:"~30%",l:"Субклиническое снижение"},{v:"-1.1%",l:"Сентябрьский эффект S&P"}],source:"Kamstra et al., 2003; Journal of Finance"},
+  {id:"BRAC",cat:"circadian",catLabel:"Циркадные ритмы",name:"Ультрадианный ритм BRAC",evidence:"СРЕДНЯЯ",evClass:"ev-moderate",strength:76,title:"Мозг работает циклами по 90 минут",summary:"В конце каждого 90-минутного цикла концентрация падает — пик импульсивных сделок от скуки",detail:"Basic Rest-Activity Cycle (BRAC) Kleitman: мозг проходит 90-минутные циклы активности в течение дня.<br><br>Именно в «низкие» точки трейдеры совершают импульсивные сделки — не от сигнала, а от скуки.",trading:"Торговля блоками 80-90 минут. После каждого блока — 15-минутный отдых.",stats:[{v:"90 мин",l:"Длина BRAC цикла"},{v:"-28%",l:"Снижение концентрации"},{v:"80-100м",l:"Пик импульсивных сделок"}],source:"Kleitman, 1963; Peretz Lavie, 1985"},
+  // PHARMA DATA
+  {id:"MPH",cat:"pharma",catLabel:"Препараты",name:"Метилфенидат (Риталин)",evidence:"ВЫСОКАЯ",evClass:"ev-pharma",strength:74,title:"Консервативный стимулятор PFC",summary:"Блокирует DAT, повышает дофамин преимущественно в стриатуме. Снижает тягу к риску, усиливает концентрацию",detail:"<b>Механизм:</b> блокирует дофаминовый транспортёр (DAT) → повышение внеклеточного дофамина, сильнее в стриатуме чем в PFC.<br><br><b>Эффект на трейдинг:</b> Cambridge Gamble Task показал консервативное поведение при ставках — снижение склонности к риску. Потенциально полезно при управлении позициями, но опасно при необходимости принять асимметричную ставку с положительным ожиданием.<br><br><b>Критическая нелинейность:</b> MPH улучшал рабочую память у половины испытуемых, но ухудшал у другой половины — прямое следствие инвертированной U-кривой дофамина в PFC.<br><br><b>Генетическая зависимость:</b> Val/Val — умеренное улучшение. Met/Met — вероятное ухудшение когниции.",trading:"Оптимален только для Val/Val носителей COMT. Снижает импульсивность, но может убрать способность брать асимметричные возможности. Хроническое применение риском зависимости нивелирует когнитивное преимущество.",stats:[{v:"Val/Val",l:"Показан генотип"},{v:"↓ риск",l:"Эффект на ставки"},{v:"50/50",l:"Улучшение рабочей памяти"}],source:"Robbins et al., 2012; Rogers et al., 2004; Cambridge Gamble Task",
+    riskLevel:"risk-medium", hasChart:true, chartType:"mphEffect"},
+  {id:"AMP",cat:"pharma",catLabel:"Препараты",name:"Амфетамин (Аддерал)",evidence:"ВЫСОКАЯ",evClass:"ev-pharma",strength:79,title:"Агрессивный дофаминергический агент",summary:"Не только блокирует обратный захват, но и форсирует активное высвобождение DA/NA. Эффект строго генетически детерминирован через COMT",detail:"<b>Механизм:</b> в отличие от MPH, амфетамины форсируют активное высвобождение дофамина и норадреналина из нейронов — значительно более мощное воздействие.<br><br><b>COMT Val/Val:</b> Val/Val носители на амфетамине показывают паттерн, аналогичный Met/Met в базовом состоянии — стимулятор компенсирует хронически сниженный дофаминовый тонус PFC. Значительное улучшение когниции.<br><br><b>COMT Met/Met:</b> Met/Met носители при приёме амфетамина деградируют ниже базального уровня — синаптический дофамин и так повышен исходно. Это разрушает именно то преимущество «мудреца» — способность к спокойному системному анализу.<br><br><b>Winner effect взаимодействие:</b> амфетамин усиливает дофаминовый ответ на победы → экспоненциальный рост overconfidence в серии прибыльных сделок.",trading:"Только для Val/Val носителей с задокументированным ADHD. Met/Met трейдерам противопоказан. Высокий риск зависимости в среде с дофаминовым подкреплением рынка.",stats:[{v:"Val/Val",l:"Показан генотип"},{v:"↓↓ Met/Met",l:"Деградация у мудреца"},{v:"ВЫСОКИЙ",l:"Риск зависимости"}],source:"Egan et al., 2001; Mattay et al., 2003; Science",
+    riskLevel:"risk-high", hasChart:true, chartType:"comtEffect"},
+  {id:"MOD",cat:"pharma",catLabel:"Препараты",name:"Модафинил",evidence:"ОЧЕНЬ ВЫСОКАЯ",evClass:"ev-pharma",strength:88,title:"Избирательный когнитивный энхансер",summary:"Воздействует на дофамин, гистамин, орексин и глутамат одновременно. Улучшает планирование без выраженной стимуляции системы вознаграждения",detail:"<b>Механизм:</b> принципиально иной механизм — воздействует на несколько нейромедиаторных систем одновременно: дофамин, гистамин, орексин, глутамат. Обеспечивает бодрствование без выраженной стимуляции системы вознаграждения.<br><br><b>Обзор 24 исследований:</b> улучшает внимание, обучение, принятие решений и планирование. Не влияет на рабочую память. В ряде случаев снижает креативность.<br><br><b>Профиль для трейдинга:</b> усиленное планирование при сниженной креативности означает лучшее исполнение систематических стратегий, но потенциально ухудшенную адаптацию к смене рыночного режима.<br><br><b>Военное применение:</b> заменил декстроамфетамин как go-pill в ВВС США в 2012 году для поддержания бдительности при длительных миссиях с депривацией сна.",trading:"Оптимален для всех генотипов при депривации сна или усталости. Поддерживает исполнительный контроль. Лучший выбор для системных стратегий. Противопоказан при необходимости адаптивного, творческого анализа.",stats:[{v:"24",l:"Исследования в мета-анализе"},{v:"↑ план.",l:"Улучшение планирования"},{v:"↓ крит.",l:"Снижение креативности"}],source:"Battleday & Brem, 2015; Neuropsychopharmacology; ВВС США, 2012",
+    riskLevel:"risk-low", hasChart:true, chartType:"modaProfile"},
+  {id:"PSILOCYBIN",cat:"pharma",catLabel:"Препараты",name:"Псилоцибин (микродозинг)",evidence:"СРЕДНЯЯ",evClass:"ev-pharma",strength:55,title:"5-HT2A агонизм и пластичность мышления",summary:"Активирует 5-HT2A рецепторы → усиление нейропластичности. Потенциально улучшает дивергентное мышление, но данных по трейдингу минимально",detail:"<b>Механизм:</b> полный агонист 5-HT2A серотониновых рецепторов → усиление нейропластичности, снижение активности default mode network (DMN), усиление дивергентного мышления.<br><br><b>Микродозинг (1-3 мкг/кг):</b> субперцептивные дозы. Исследования Imperial College London и Johns Hopkins показали улучшение открытости, когнитивной гибкости и снижение rumination.<br><br><b>Проблема для трейдинга:</b> усиление дивергентного мышления одновременно снижает конвергентное — точность паттерн-распознавания. DMN участвует в самореференциальном мышлении и предсказании — его подавление теоретически снижает confirmation bias, но также снижает скорость принятия решений.<br><br><b>5-HTTLPR взаимодействие:</b> s/s носители имеют изменённую серотониновую систему — ответ непредсказуем, риск тревожной реакции высок.",trading:"Экспериментальный статус. Недостаточно данных для рекомендаций в контексте трейдинга. Теоретически может снизить cognitive biases, но риск нарушения паттерн-распознавания неприемлем для активной торговли.",stats:[{v:"субперц.",l:"Микродозинговый порог"},{v:"↑ DMN↓",l:"Снижение default mode"},{v:"НИЗКИЕ",l:"Данные по трейдингу"}],source:"Szigeti et al., 2021; Prochazkova et al., 2018; Frontiers in Pharmacology",
+    riskLevel:"risk-medium"},
 ];
+
+const PHARMA_DEEP = DATA.filter(d => d.cat === 'pharma');
 
 const RULES = [
   {n:"01",title:"Высокий кортизол = стоп",body:"Если ты в стрессе — тело тебя саботирует. Правило: при просадке >15% за день — день без торговли."},
@@ -926,20 +1108,24 @@ const RULES = [
   {n:"10",title:"Решения об активах — вне группы",body:"Если ты в сообществе монеты — ты под окситоциновым влиянием. Решение о продаже принимай изолированно."},
   {n:"11",title:"Блоки 90 минут",body:"Торгуй блоками по 80-90 минут с паузой 15 минут. BRAC цикл реален — в конце цикла растёт импульсивность."},
   {n:"12",title:"10-14ч — лучшее окно",body:"Лучшее время для стратегических решений: 10:00-14:00. Баланс тест/кортизол оптимален. Утро — только план."},
+  {n:"13",title:"COMT прежде всего",body:"Прежде чем использовать любой стимулятор — знай свой генотип COMT. Val/Val и Met/Met имеют диаметрально противоположный ответ на дофаминергические препараты."},
+  {n:"14",title:"Модафинил ≠ умные таблетки",body:"Модафинил улучшает планирование при депривации сна, но снижает креативность. Не использовать при необходимости адаптивного анализа смены режима рынка."},
 ];
 
 const TIMELINE = [
   {date:"1979",title:"Kahneman & Tversky — Prospect Theory",body:"Открыт коэффициент неприятия потерь λ=2.25. Нобелевская премия 2002. Фундамент поведенческой экономики."},
   {date:"1994",title:"Damasio — 'Descartes' Error'",body:"Теория соматических маркеров: vmPFC хранит телесную память об ошибках. Объяснение интуиции трейдеров."},
+  {date:"2001",title:"Egan et al. — COMT Val158Met",body:"Описан механизм инвертированной U-кривой дофамина в PFC. Объяснён различный ответ генотипов на стимуляторы."},
   {date:"2001",title:"Knutson et al. — Nucleus Accumbens",body:"Дофамин максимален при ожидании награды, не при её получении. Механизм зависимости от трейдинга."},
+  {date:"2003",title:"Mattay et al. — Амфетамин и COMT",body:"Доказано: Val/Val на амфетамине = улучшение когниции. Met/Met на амфетамине = деградация. Science, 2003."},
   {date:"2005",title:"Shiv et al. — Инсула и рациональность",body:"Пациенты с повреждённой инсулой зарабатывают больше — физическое отвращение к риску мешает прибыли."},
   {date:"2008",title:"Coates & Herbert — Тестостерон трейдеров",body:"Утренний тестостерон предсказывает дневной P&L (r=0.28). Первое прямое измерение гормонов у активных трейдеров."},
   {date:"2009",title:"Clark et al. — Near-Miss эффект",body:"Near-miss активирует дофамин на 73% сильнее реальной победы. Механизм создания торговой зависимости."},
-  {date:"2009",title:"Kuhnen & Chiao — 5-HTTLPR",body:"Короткий аллель серотонинового транспортёра связан с повышенным финансовым риском и неприятием потерь."},
   {date:"2012",title:"Coates — 'The Hour Between Dog and Wolf'",body:"Хроническое воздействие рынка повышает кортизол на 68% за 8 дней. Выгорание трейдеров имеет биологическую основу."},
+  {date:"2015",title:"Battleday & Brem — Мета-анализ модафинила",body:"24 исследования подтвердили: модафинил улучшает планирование и внимание без выраженного риска зависимости."},
 ];
 
-// ── RENDER CARDS ─────────────────────────────────────────────
+// ── RENDER ────────────────────────────────────────────────────
 let currentCat = 'all';
 let searchQuery = '';
 
@@ -953,15 +1139,15 @@ function renderCards() {
   }).sort((a,b) => b.strength - a.strength);
 
   grid.innerHTML = filtered.map(d => `
-    <div class="card" onclick="openModal('${d.id}')">
-      <div class="card-cat">${d.catLabel}</div>
-      <div class="card-name">${d.name}</div>
+    <div class="card ${d.cat === 'pharma' ? 'pharma' : ''}" onclick="openModal('${d.id}')">
+      <div class="card-cat">${d.catLabel}${d.riskLevel ? ` <span class="risk-badge ${d.riskLevel}">${d.riskLevel === 'risk-low' ? 'НИЗКИЙ РИСК' : d.riskLevel === 'risk-medium' ? 'СРЕДНИЙ РИСК' : 'ВЫСОКИЙ РИСК'}</span>` : ''}</div>
+      <div class="card-name ${d.cat === 'pharma' ? 'pharma-name' : ''}">${d.name}</div>
       <div class="card-title">${d.title}</div>
       <span class="evidence-badge ${d.evClass}">${d.evidence}</span>
       <div class="card-summary">${d.summary}</div>
       <div class="card-strength">
         <div class="strength-bar-wrap">
-          <div class="strength-bar-fill" style="width:${d.strength}%"></div>
+          <div class="strength-bar-fill ${d.cat === 'pharma' ? 'pharma-bar' : ''}" style="width:${d.strength}%"></div>
         </div>
         <span class="strength-num">${d.strength}%</span>
       </div>
@@ -969,32 +1155,191 @@ function renderCards() {
   `).join('');
 }
 
-// ── MODAL ─────────────────────────────────────────────────────
+// Render pharma deep section cards
+document.getElementById('pharmaDeepGrid').innerHTML = PHARMA_DEEP.map(d => `
+  <div class="card pharma" onclick="openModal('${d.id}')">
+    <div class="card-cat">${d.catLabel} <span class="risk-badge ${d.riskLevel}">${d.riskLevel === 'risk-low' ? 'НИЗКИЙ РИСК' : d.riskLevel === 'risk-medium' ? 'СРЕДНИЙ РИСК' : 'ВЫСОКИЙ РИСК'}</span></div>
+    <div class="card-name pharma-name">${d.name}</div>
+    <div class="card-title">${d.title}</div>
+    <span class="evidence-badge ${d.evClass}">${d.evidence}</span>
+    <div class="card-summary">${d.summary}</div>
+    <div class="card-strength">
+      <div class="strength-bar-wrap">
+        <div class="strength-bar-fill pharma-bar" style="width:${d.strength}%"></div>
+      </div>
+      <span class="strength-num">${d.strength}%</span>
+    </div>
+  </div>
+`).join('');
+
+// ── MODAL CHARTS ─────────────────────────────────────────────
+const modalChartInstances = {};
+
+function buildModalChart(chartType, canvasId) {
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return;
+  if (modalChartInstances[canvasId]) {
+    modalChartInstances[canvasId].destroy();
+  }
+
+  const defaults = {
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 10 } } },
+      y: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 10 } } }
+    }
+  };
+
+  if (chartType === 'lossAversion') {
+    const losses = [-100,-80,-60,-40,-20,0,20,40,60,80,100];
+    const values = losses.map(x => x < 0 ? x * 2.25 : x);
+    modalChartInstances[canvasId] = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: losses.map(x => x === 0 ? '0' : (x > 0 ? '+'+x : x)),
+        datasets: [{
+          data: values,
+          segment: { borderColor: ctx2 => ctx2.p0.parsed.y < 0 ? '#e5737388' : '#52b78888' },
+          borderWidth: 2, pointRadius: 0, tension: 0.3, fill: false,
+        }]
+      },
+      options: { ...defaults }
+    });
+  }
+
+  else if (chartType === 'dopamine') {
+    const stages = ['Ожидание\nсигнала','Анализ','Вход\nв позицию','Удержание','Закрытие\nприбыль','Закрытие\nубыток'];
+    const dopLevels = [55, 60, 100, 65, 45, 20];
+    modalChartInstances[canvasId] = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: stages,
+        datasets: [{
+          data: dopLevels,
+          backgroundColor: dopLevels.map(v => v >= 90 ? 'rgba(93,173,226,0.6)' : v < 30 ? 'rgba(192,57,43,0.4)' : 'rgba(64,145,108,0.4)'),
+          borderColor: dopLevels.map(v => v >= 90 ? '#5dade2' : v < 30 ? '#c0392b' : '#40916c'),
+          borderWidth: 1,
+        }]
+      },
+      options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, min: 0, max: 110 } } }
+    });
+  }
+
+  else if (chartType === 'testosterone') {
+    const hours = ['6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22'];
+    const testo = [95,100,98,92,85,80,75,72,68,65,62,58,55,52,48,45,42];
+    const cortis = [45,75,90,85,70,60,55,50,48,45,43,42,40,38,36,35,34];
+    modalChartInstances[canvasId] = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: hours,
+        datasets: [
+          { label: 'Тестостерон', data: testo, borderColor: '#52b788', borderWidth: 2, pointRadius: 0, tension: 0.4, fill: false },
+          { label: 'Кортизол', data: cortis, borderColor: '#b7791f', borderWidth: 2, pointRadius: 0, tension: 0.4, fill: false, borderDash: [4,3] }
+        ]
+      },
+      options: { plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } }, scales: defaults.scales }
+    });
+  }
+
+  else if (chartType === 'mphEffect') {
+    const genotypes = ['Val/Val', 'Val/Met', 'Met/Met'];
+    const effect = [+22, +5, -15];
+    modalChartInstances[canvasId] = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: genotypes,
+        datasets: [{
+          data: effect,
+          backgroundColor: effect.map(v => v > 10 ? 'rgba(64,145,108,0.5)' : v < 0 ? 'rgba(192,57,43,0.4)' : 'rgba(183,121,31,0.4)'),
+          borderColor: effect.map(v => v > 10 ? '#40916c' : v < 0 ? '#c0392b' : '#b7791f'),
+          borderWidth: 1,
+        }]
+      },
+      options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, min: -25, max: 30,
+        ticks: { ...defaults.scales.y.ticks, callback: v => (v > 0 ? '+' : '') + v + '%' }
+      }}}
+    });
+  }
+
+  else if (chartType === 'comtEffect') {
+    const genotypes = ['Val/Val (воин)', 'Val/Met', 'Met/Met (мудрец)'];
+    const baselinePFC = [40, 65, 90];
+    const onAmphetamine = [85, 72, 45];
+    modalChartInstances[canvasId] = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: genotypes,
+        datasets: [
+          { label: 'Базовый дофамин PFC', data: baselinePFC, backgroundColor: 'rgba(64,145,108,0.3)', borderColor: '#40916c', borderWidth: 1 },
+          { label: 'На амфетамине', data: onAmphetamine, backgroundColor: 'rgba(93,173,226,0.4)', borderColor: '#5dade2', borderWidth: 1 },
+        ]
+      },
+      options: { plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } }, scales: { ...defaults.scales, y: { ...defaults.scales.y, min: 0, max: 100 } } }
+    });
+  }
+
+  else if (chartType === 'modaProfile') {
+    const categories = ['Внимание', 'Планирование', 'Обучение', 'Рабочая память', 'Креативность', 'Устойчив. к усталости'];
+    const modaEffect = [+18, +22, +15, 0, -12, +35];
+    modalChartInstances[canvasId] = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: categories,
+        datasets: [{
+          data: modaEffect,
+          backgroundColor: modaEffect.map(v => v > 0 ? 'rgba(93,173,226,0.5)' : 'rgba(192,57,43,0.35)'),
+          borderColor: modaEffect.map(v => v > 0 ? '#5dade2' : '#c0392b'),
+          borderWidth: 1,
+        }]
+      },
+      options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, min: -20, max: 40,
+        ticks: { ...defaults.scales.y.ticks, callback: v => (v > 0 ? '+' : '') + v + '%' }
+      }}}
+    });
+  }
+}
+
+// ── OPEN MODAL ────────────────────────────────────────────────
 function openModal(id) {
   const d = DATA.find(x => x.id === id);
   if (!d) return;
+  const isPharma = d.cat === 'pharma';
+  const canvasId = 'modalChart_' + id;
+
   document.getElementById('modalInner').innerHTML = `
-    <div class="modal-cat">${d.catLabel}</div>
-    <div class="modal-name">${d.name}</div>
+    <div class="modal-cat">${d.catLabel}${d.riskLevel ? ` <span class="risk-badge ${d.riskLevel}">${d.riskLevel === 'risk-low' ? 'НИЗКИЙ РИСК' : d.riskLevel === 'risk-medium' ? 'СРЕДНИЙ РИСК' : 'ВЫСОКИЙ РИСК'}</span>` : ''}</div>
+    <div class="modal-name ${isPharma ? 'pharma' : ''}">${d.name}</div>
     <div class="modal-title">${d.title}</div>
     <span class="evidence-badge ${d.evClass}" style="margin-bottom:20px;display:inline-block;">${d.evidence} · ${d.strength}%</span>
     <div class="modal-detail">${d.detail}</div>
     <div class="modal-stats">
       ${d.stats.map(s => `
         <div class="modal-stat">
-          <div class="modal-stat-val">${s.v}</div>
+          <div class="modal-stat-val ${isPharma ? 'pharma' : ''}">${s.v}</div>
           <div class="modal-stat-label">${s.l}</div>
         </div>
       `).join('')}
     </div>
-    <div class="modal-trading">
-      <div class="modal-trading-label">Применение в трейдинге</div>
+    ${d.hasChart ? `
+    <div class="modal-chart-wrap">
+      <div class="modal-chart-title">Визуализация данных</div>
+      <div class="modal-chart-canvas"><canvas id="${canvasId}"></canvas></div>
+    </div>
+    ` : ''}
+    <div class="modal-trading ${isPharma ? 'pharma-block' : ''}">
+      <div class="modal-trading-label">${isPharma ? 'Применение и риски' : 'Применение в трейдинге'}</div>
       <div class="modal-trading-text">${d.trading}</div>
     </div>
     <div class="modal-source">📚 ${d.source}</div>
   `;
+
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+
+  if (d.hasChart) {
+    setTimeout(() => buildModalChart(d.chartType, canvasId), 50);
+  }
 }
 
 function closeModal(e) {
@@ -1038,7 +1383,7 @@ document.getElementById('timelineEl').innerHTML = TIMELINE.map((t,i) => `
   </div>
 `).join('');
 
-// ── CHARTS ────────────────────────────────────────────────────
+// ── MAIN CHARTS ───────────────────────────────────────────────
 const chartDefaults = {
   plugins: { legend: { display: false } },
   scales: {
@@ -1048,8 +1393,8 @@ const chartDefaults = {
 };
 
 // Chart 1: avg strength by category
-const cats = ['Гены','Гормоны','Нейробиология','Ритмы'];
-const catKeys = ['genes','hormones','neuro','circadian'];
+const cats = ['Гены','Гормоны','Нейробиология','Ритмы','Препараты'];
+const catKeys = ['genes','hormones','neuro','circadian','pharma'];
 const avgStrengths = catKeys.map(c => {
   const items = DATA.filter(d => d.cat === c);
   return Math.round(items.reduce((s,d) => s+d.strength,0)/items.length);
@@ -1061,15 +1406,15 @@ new Chart(document.getElementById('chart1'), {
     labels: cats,
     datasets: [{
       data: avgStrengths,
-      backgroundColor: ['rgba(64,145,108,0.3)','rgba(64,145,108,0.5)','rgba(64,145,108,0.7)','rgba(64,145,108,0.4)'],
-      borderColor: '#40916c',
+      backgroundColor: ['rgba(64,145,108,0.3)','rgba(64,145,108,0.5)','rgba(64,145,108,0.7)','rgba(64,145,108,0.4)','rgba(93,173,226,0.45)'],
+      borderColor: ['#40916c','#40916c','#40916c','#40916c','#5dade2'],
       borderWidth: 1,
     }]
   },
   options: { ...chartDefaults, scales: { ...chartDefaults.scales, y: { ...chartDefaults.scales.y, min: 0, max: 100 } } }
 });
 
-// Chart 2: testosterone vs cortisol daily
+// Chart 2: testosterone vs cortisol
 const hours = ['6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22'];
 const testo = [95,100,98,92,85,80,75,72,68,65,62,58,55,52,48,45,42];
 const cortis = [45,75,90,85,70,60,55,50,48,45,43,42,40,38,36,35,34];
@@ -1089,7 +1434,7 @@ new Chart(document.getElementById('chart2'), {
   }
 });
 
-// Chart 3: Prospect theory value function
+// Chart 3: Prospect theory
 const losses = [-100,-80,-60,-40,-20,0,20,40,60,80,100];
 const values = losses.map(x => x < 0 ? x * 2.25 : x);
 new Chart(document.getElementById('chart3'), {
@@ -1098,50 +1443,37 @@ new Chart(document.getElementById('chart3'), {
     labels: losses.map(x => x === 0 ? '0' : (x > 0 ? '+'+x : x)),
     datasets: [{
       data: values,
-      borderColor: ctx => {
-        const v = ctx.parsed?.y;
-        return v < 0 ? '#c0392b' : '#52b788';
-      },
-      segment: {
-        borderColor: ctx => ctx.p0.parsed.y < 0 ? '#c0392b88' : '#52b78888',
-      },
-      borderWidth: 2,
-      pointRadius: 0,
-      tension: 0.3,
-      fill: false,
+      segment: { borderColor: ctx => ctx.p0.parsed.y < 0 ? '#c0392b88' : '#52b78888' },
+      borderWidth: 2, pointRadius: 0, tension: 0.3, fill: false,
     }]
   },
   options: {
     plugins: { legend: { display: false } },
     scales: {
       x: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 9 } } },
-      y: {
-        grid: { color: ctx => ctx.tick.value === 0 ? '#243228' : '#1c2820' },
-        ticks: { color: '#506b59', font: { family: 'DM Mono', size: 9 } }
-      }
+      y: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 9 } } }
     }
   }
 });
 
-// Chart 4: distribution by strength
-const bins = [
-  { label: '60-70%', count: DATA.filter(d => d.strength >= 60 && d.strength < 70).length },
-  { label: '70-80%', count: DATA.filter(d => d.strength >= 70 && d.strength < 80).length },
-  { label: '80-90%', count: DATA.filter(d => d.strength >= 80 && d.strength < 90).length },
-  { label: '90-100%', count: DATA.filter(d => d.strength >= 90).length },
-];
+// Chart 4: Pharma risk vs efficacy scatter
 new Chart(document.getElementById('chart4'), {
-  type: 'bar',
+  type: 'bubble',
   data: {
-    labels: bins.map(b => b.label),
-    datasets: [{
-      data: bins.map(b => b.count),
-      backgroundColor: ['rgba(64,145,108,0.25)','rgba(64,145,108,0.4)','rgba(64,145,108,0.6)','rgba(64,145,108,0.85)'],
-      borderColor: '#40916c',
-      borderWidth: 1,
-    }]
+    datasets: [
+      { label: 'Модафинил', data: [{x: 15, y: 88, r: 14}], backgroundColor: 'rgba(93,173,226,0.5)', borderColor: '#5dade2' },
+      { label: 'Риталин', data: [{x: 45, y: 74, r: 10}], backgroundColor: 'rgba(183,121,31,0.4)', borderColor: '#b7791f' },
+      { label: 'Аддерал', data: [{x: 75, y: 79, r: 12}], backgroundColor: 'rgba(192,57,43,0.4)', borderColor: '#c0392b' },
+      { label: 'Псилоцибин', data: [{x: 30, y: 55, r: 8}], backgroundColor: 'rgba(64,145,108,0.3)', borderColor: '#40916c' },
+    ]
   },
-  options: { ...chartDefaults, scales: { ...chartDefaults.scales, y: { ...chartDefaults.scales.y, ticks: { ...chartDefaults.scales.y.ticks, stepSize: 1 } } } }
+  options: {
+    plugins: { legend: { display: true, labels: { color: '#8aab96', font: { family: 'DM Mono', size: 10 } } } },
+    scales: {
+      x: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 10 } }, title: { display: true, text: 'Риск зависимости →', color: '#506b59', font: { family: 'DM Mono', size: 10 } } },
+      y: { grid: { color: '#1c2820' }, ticks: { color: '#506b59', font: { family: 'DM Mono', size: 10 } }, title: { display: true, text: 'Когнитивный эффект →', color: '#506b59', font: { family: 'DM Mono', size: 10 } }, min: 40, max: 100 }
+    }
+  }
 });
 
 // ── INIT ─────────────────────────────────────────────────────
